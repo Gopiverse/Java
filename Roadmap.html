@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Learning Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e17;
+    --surface: #0f1520;
+    --card: #141b2d;
+    --border: #1e2d4a;
+    --accent: #f97316;
+    --accent2: #3b82f6;
+    --accent3: #10b981;
+    --accent4: #a855f7;
+    --accent5: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --bright: #ffffff;
+    --java-red: #f97316;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG Grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* Header */
+  header {
+    padding: 48px 0 40px;
+    text-align: center;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    margin: 24px auto 0;
+    border-radius: 2px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(249,115,22,0.12);
+    border: 1px solid rgba(249,115,22,0.3);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    color: var(--bright);
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .progress-info { flex: 1; min-width: 180px; }
+  .progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .progress-bar-bg {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bright);
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Module grid */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .module-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--module-color, var(--accent));
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .module-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .module-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.05);
+  }
+  .module-meta { flex: 1; }
+  .module-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .module-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bright);
+    line-height: 1.3;
+  }
+  .module-count {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Topics list */
+  .topics-list {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .topics-list.open {
+    max-height: 800px;
+    padding: 12px 0 16px;
+  }
+
+  .topic-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    transition: background 0.15s;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-item:hover { background: rgba(255,255,255,0.03); }
+
+  .topic-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .topic-item.done .topic-check {
+    background: var(--module-color, var(--accent));
+    border-color: var(--module-color, var(--accent));
+  }
+  .topic-item.done .topic-check::after {
+    content: '✓';
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+  .topic-name {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+  .topic-item.done .topic-name {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  /* Module progress mini bar */
+  .module-footer {
+    padding: 10px 20px 14px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .mini-bar-bg {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .mini-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    background: var(--module-color, var(--accent));
+    width: 0%;
+  }
+  .mini-bar-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Toggle arrow */
+  .toggle-arrow {
+    font-size: 0.75rem;
+    color: var(--muted);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .module-card.open .toggle-arrow { transform: rotate(180deg); }
+
+  /* CTA footer */
+  .cta-footer {
+    margin-top: 48px;
+    text-align: center;
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .cta-footer p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .cta-footer strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .modules-grid { grid-template-columns: 1fr; }
+    .progress-stats { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-badge">☕ Full Curriculum</div>
+    <h1>Java Learning <span>Roadmap</span></h1>
+    <p class="subtitle">Track your progress · 5 Modules · 40+ Topics</p>
+  </header>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Learning Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e17;
+    --surface: #0f1520;
+    --card: #141b2d;
+    --border: #1e2d4a;
+    --accent: #f97316;
+    --accent2: #3b82f6;
+    --accent3: #10b981;
+    --accent4: #a855f7;
+    --accent5: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --bright: #ffffff;
+    --java-red: #f97316;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG Grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* Header */
+  header {
+    padding: 48px 0 40px;
+    text-align: center;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    margin: 24px auto 0;
+    border-radius: 2px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(249,115,22,0.12);
+    border: 1px solid rgba(249,115,22,0.3);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    color: var(--bright);
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .progress-info { flex: 1; min-width: 180px; }
+  .progress-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .progress-bar-bg {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bright);
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Module grid */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .module-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--module-color, var(--accent));
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .module-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .module-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.05);
+  }
+  .module-meta { flex: 1; }
+  .module-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .module-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bright);
+    line-height: 1.3;
+  }
+  .module-count {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Topics list */
+  .topics-list {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .topics-list.open {
+    max-height: 800px;
+    padding: 12px 0 16px;
+  }
+
+  .topic-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    transition: background 0.15s;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-item:hover { background: rgba(255,255,255,0.03); }
+
+  .topic-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .topic-item.done .topic-check {
+    background: var(--module-color, var(--accent));
+    border-color: var(--module-color, var(--accent));
+  }
+  .topic-item.done .topic-check::after {
+    content: '✓';
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+  .topic-name {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+  .topic-item.done .topic-name {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  /* Module progress mini bar */
+  .module-footer {
+    padding: 10px 20px 14px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .mini-bar-bg {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .mini-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    background: var(--module-color, var(--accent));
+    width: 0%;
+  }
+  .mini-bar-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Toggle arrow */
+  .toggle-arrow {
+    font-size: 0.75rem;
+    color: var(--muted);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .module-card.open .toggle-arrow { transform: rotate(180deg); }
+
+  /* CTA footer */
+  .cta-footer {
+    margin-top: 48px;
+    text-align: center;
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .cta-footer p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .cta-footer strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .modules-grid { grid-template-columns: 1fr; }
+    .progress-stats { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-badge">☕ Full Curriculum</div>
+    <h1>Java Learning <span>Roadmap</span></h1>
+    <p class="subtitle">Track your progress · 5 Modules · 40+ Topics</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <div class="progress-label">Overall Progress</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="global-bar"></div>
+      </div>
+    </div>
+    <div class="progress-stats">
+      <div class="stat">
+        <div class="stat-num" id="done-count">0</div>
+        <div class="stat-label">Done</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="total-count">0</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="pct-count">0%</div>
+        <div class="stat-label">Complete</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modules-grid" id="modules"></div>
+
+  <div class="cta-footer">
+    <p>✅ Check off topics as you learn them &nbsp;|&nbsp; 🖱️ Click any module header to expand</p>
+    <p>Ready to start? <strong>Ask me to teach any topic</strong> and I'll explain it with examples, code, and practice questions!</p>
+  </div>
+</div>
+
+<script>
+const modules = [
+  {
+    id: 'basics',
+    icon: '🧱',
+    title: 'Java Basics',
+    color: '#f97316',
+    topics: [
+      'Introduction to Java',
+      'Setting Up Java Development Environment (JDK, IDEs)',
+      'Java Syntax and Structure',
+      'Data Types and Variables',
+      'Operators and Expressions',
+      'Control Flow Statements (if-else, switch)',
+      'Loops (for, while, do-while)',
+      'Functions and Methods',
+      'Exception Handling'
+    ]
+  },
+  {
+    id: 'oop',
+    icon: '🏗️',
+    title: 'Object-Oriented Programming (OOP)',
+    color: '#3b82f6',
+    topics: [
+      'Classes and Objects',
+      'Constructors',
+      'Inheritance',
+      'Polymorphism',
+      'Encapsulation',
+      'Abstraction',
+      'Interfaces and Abstract Classes',
+      'Static and Final Keywords',
+      'Inner Classes and Anonymous Classes'
+    ]
+  },
+  {
+    id: 'collections',
+    icon: '📦',
+    title: 'Java Collections Framework',
+    color: '#10b981',
+    topics: [
+      'Arrays vs Collections',
+      'List — ArrayList, LinkedList, Vector, Stack',
+      'Set — HashSet, LinkedHashSet, TreeSet',
+      'Map — HashMap, LinkedHashMap, TreeMap, Hashtable',
+      'Queue — PriorityQueue, Deque',
+      'Iterators and Streams'
+    ]
+  },
+  {
+    id: 'concurrency',
+    icon: '⚡',
+    title: 'Java Concurrency & Multithreading',
+    color: '#a855f7',
+    topics: [
+      'Thread Lifecycle',
+      'Creating Threads (Thread Class, Runnable Interface)',
+      'Synchronization and Locks',
+      'Executor Framework',
+      'Future and Callable'
+    ]
+  },
+  {
+    id: 'io',
+    icon: '💾',
+    title: 'Java Input / Output (I/O)',
+    color: '#f59e0b',
+    topics: [
+      'File Handling (Reading / Writing Files)',
+      'Byte Streams and Character Streams',
+      'Serialization and Deserialization'
+    ]
+  }
+];
+
+const STORAGE_KEY = 'java_roadmap_progress';
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function updateGlobal() {
+  let done = 0, total = 0;
+  modules.forEach(m => {
+    total += m.topics.length;
+    m.topics.forEach((t, i) => { if (state[`${m.id}_${i}`]) done++; });
+  });
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('total-count').textContent = total;
+  document.getElementById('pct-count').textContent = pct + '%';
+  document.getElementById('global-bar').style.width = pct + '%';
+}
+
+function updateModuleBar(moduleId, color) {
+  const m = modules.find(x => x.id === moduleId);
+  const done = m.topics.filter((_, i) => state[`${moduleId}_${i}`]).length;
+  const pct = Math.round(done / m.topics.length * 100);
+  const fill = document.querySelector(`#mod-${moduleId} .mini-bar-fill`);
+  const lbl = document.querySelector(`#mod-${moduleId} .mini-bar-label span:last-child`);
+  if (fill) fill.style.width = pct + '%';
+  if (lbl) lbl.textContent = `${done}/${m.topics.length}`;
+}
+
+function render() {
+  const grid = document.getElementById('modules');
+  grid.innerHTML = '';
+
+  modules.forEach((mod) => {
+    const card = document.createElement('div');
+    card.className = 'module-card';
+    card.id = `mod-${mod.id}`;
+    card.style.setProperty('--module-color', mod.color);
+
+    const doneCnt = mod.topics.filter((_, i) => state[`${mod.id}_${i}`]).length;
+    const pct = Math.round(doneCnt / mod.topics.length * 100);
+
+    card.innerHTML = `
+      <div class="module-header" onclick="toggleModule('${mod.id}')">
+        <div class="module-icon" style="color:${mod.color}">${mod.icon}</div>
+        <div class="module-meta">
+          <div class="module-num">Module ${modules.indexOf(mod) + 1}</div>
+          <div class="module-title">${mod.title}</div>
+          <div class="module-count">${mod.topics.length} topics</div>
+        </div>
+        <div class="toggle-arrow">▼</div>
+      </div>
+      <div class="topics-list" id="tl-${mod.id}">
+        ${mod.topics.map((t, i) => `
+          <div class="topic-item ${state[`${mod.id}_${i}`] ? 'done' : ''}" onclick="toggleTopic('${mod.id}', ${i})">
+            <div class="topic-check"></div>
+            <span class="topic-name">${t}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="module-footer">
+        <div class="mini-bar-label">
+          <span style="color:${mod.color}">Progress</span>
+          <span>${doneCnt}/${mod.topics.length}</span>
+        </div>
+        <div class="mini-bar-bg">
+          <div class="mini-bar-fill" style="width:${pct}%;background:${mod.color}"></div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  updateGlobal();
+}
+
+function toggleModule(id) {
+  const tl = document.getElementById(`tl-${id}`);
+  const card = document.getElementById(`mod-${id}`);
+  const isOpen = tl.classList.contains('open');
+  // close all
+  document.querySelectorAll('.topics-list').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.module-card').forEach(el => el.classList.remove('open'));
+  if (!isOpen) {
+    tl.classList.add('open');
+    card.classList.add('open');
+  }
+}
+
+function toggleTopic(moduleId, idx) {
+  const key = `${moduleId}_${idx}`;
+  state[key] = !state[key];
+  save();
+
+  const card = document.getElementById(`mod-${moduleId}`);
+  const items = card.querySelectorAll('.topic-item');
+  items[idx].classList.toggle('done', state[key]);
+
+  updateModuleBar(moduleId);
+  updateGlobal();
+}
+
+render();
+</script>
+</body>
+</html>  <div class="progress-wrap">
+    <div class="progress-info">
+      <div class="progress-label">Overall Progress</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="global-bar"></div>
+      </div>
+    </div>
+    <div class="progress-stats">
+      <div class="stat">
+        <div class="stat-num" id="done-count">0</div>
+        <div class="stat-label">Done</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="total-count">0</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="pct-count">0%</div>
+        <div class="stat-label">Complete</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modules-grid" id="modules"></div>
+
+  <div class="cta-footer">
+    <p>✅ Check off topics as you learn them &nbsp;|&nbsp; 🖱️ Click any module header to expand</p>
+    <p>Ready to start? <strong>Ask me to teach any topic</strong> and I'll explain it with examples, code, and practice questions!</p>
+  </div>
+</div>
+
+<script>
+const modules = [
+  {
+    id: 'basics',
+    icon: '🧱',
+    title: 'Java Basics',
+    color: '#f97316',
+    topics: [
+      'Introduction to Java',
+      'Setting Up Java Development Environment (JDK, IDEs)',
+      'Java Syntax and Structure',
+      'Data Types and Variables',
+      'Operators and Expressions',
+      'Control Flow Statements (if-else, switch)',
+      'Loops (for, while, do-while)',
+      'Functions and Methods',
+      'Exception Handling'
+    ]
+  },
+  {
+    id: 'oop',
+    icon: '🏗️',
+    title: 'Object-Oriented Programming (OOP)',
+    color: '#3b82f6',
+    topics: [
+      'Classes and Objects',
+      'Constructors',
+      'Inheritance',
+      'Polymorphism',
+      'Encapsulation',
+      'Abstraction',
+      'Interfaces and Abstract Classes',
+      'Static and Final Keywords',
+      'Inner Classes and Anonymous Classes'
+    ]
+  },
+  {
+    id: 'collections',
+    icon: '📦',
+    title: 'Java Collections Framework',
+    color: '#10b981',
+    topics: [
+      'Arrays vs Collections',
+      'List — ArrayList, LinkedList, Vector, Stack',
+      'Set — HashSet, LinkedHashSet, TreeSet',
+      'Map — HashMap, LinkedHashMap, TreeMap, Hashtable',
+      'Queue — PriorityQueue, Deque',
+      'Iterators and Streams'
+    ]
+  },
+  {
+    id: 'concurrency',
+    icon: '⚡',
+    title: 'Java Concurrency & Multithreading',
+    color: '#a855f7',
+    topics: [
+      'Thread Lifecycle',
+      'Creating Threads (Thread Class, Runnable Interface)',
+      'Synchronization and Locks',
+      'Executor Framework',
+      'Future and Callable'
+    ]
+  },
+  {
+    id: 'io',
+    icon: '💾',
+    title: 'Java Input / Output (I/O)',
+    color: '#f59e0b',
+    topics: [
+      'File Handling (Reading / Writing Files)',
+      'Byte Streams and Character Streams',
+      'Serialization and Deserialization'
+    ]
+  }
+
+  const card = document.getElementById(`mod-${moduleId}`);
+  const items = card.querySelectorAll('.topic-item');
+  items[idx].classList.toggle('done', state[key]);
+
+  updateModuleBar(moduleId);
+  updateGlobal();
+}
+
+render();
+</script>
+</body>
+</html>
